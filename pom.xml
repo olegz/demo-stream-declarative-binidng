@@ -12,20 +12,7 @@
 	<artifactId>demo-stream-declarative-binidng</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>demo-stream-declarative-binidng</name>
-	<description>Demo project for Spring Boot</description>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<description>Demo of Spring Cloud Stream declarative binding with the RabbitMQ binder</description>
 	<properties>
 		<java.version>17</java.version>
 		<spring-cloud.version>2024.0.1</spring-cloud.version>

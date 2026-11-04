@@ -10,12 +10,12 @@ import org.springframework.cloud.stream.binder.test.TestChannelBinderConfigurati
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.messaging.Message;
 
-class DemoStreamDeclarativeBinidngApplicationTests {
+class DemoStreamDeclarativeBindingApplicationTests {
 
 	@Test
 	void produceEmitsNumbers() {
 		try (ConfigurableApplicationContext context = new SpringApplicationBuilder(
-				TestChannelBinderConfiguration.getCompleteConfiguration(DemoStreamDeclarativeBinidngApplication.class))
+				TestChannelBinderConfiguration.getCompleteConfiguration(DemoStreamDeclarativeBindingApplication.class))
 				.web(WebApplicationType.NONE)
 				.run("--spring.cloud.function.definition=produce",
 						"--spring.cloud.stream.bindings.produce-out-0.destination=numbers",

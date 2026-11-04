@@ -13,12 +13,12 @@ import org.springframework.context.annotation.Bean;
 import reactor.core.publisher.Flux;
 
 @SpringBootApplication
-public class DemoStreamDeclarativeBinidngApplication {
+public class DemoStreamDeclarativeBindingApplication {
 
-	private static final Logger logger = LoggerFactory.getLogger(DemoStreamDeclarativeBinidngApplication.class);
+	private static final Logger logger = LoggerFactory.getLogger(DemoStreamDeclarativeBindingApplication.class);
 
 	public static void main(String[] args) {
-		SpringApplication.run(DemoStreamDeclarativeBinidngApplication.class, args);
+		SpringApplication.run(DemoStreamDeclarativeBindingApplication.class, args);
 	}
 
 	@Bean

@@ -11,6 +11,10 @@ spring:
         consume-in-0:
           destination: numbers
           group: demo
+  # RabbitMQ connection (defaults shown)
+  rabbitmq:
+    host: localhost
+    port: 5672
 
 management:
   endpoints:
