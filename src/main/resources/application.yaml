@@ -4,6 +4,13 @@ spring:
   cloud:
     function:
       definition: "produce;consume"
+    stream:
+      bindings:
+        produce-out-0:
+          destination: numbers
+        consume-in-0:
+          destination: numbers
+          group: demo
 
 management:
   endpoints:

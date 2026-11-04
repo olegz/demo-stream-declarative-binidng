@@ -1,7 +1,7 @@
 package com.example;
 
 import java.time.Duration;
-import java.util.function.Function;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import org.springframework.boot.SpringApplication;
@@ -19,25 +19,13 @@ public class DemoStreamDeclarativeBinidngApplication {
 	}
 	
 	@Bean
-	public Function<Flux<String>, Flux<String>> consume() {
-		System.out.println();
-		return flux -> flux.map(v -> {
-			System.out.println("FOO: " + v);
-			return v.toUpperCase();
-		});
+	public Consumer<String> consume() {
+		return v -> System.out.println("FOO: " + v.toUpperCase());
 	}
-	
-//	@Bean
-//	public Function<Flux<String>, Flux<String>> bar() {
-//		return flux -> flux.map(v -> {
-//			System.out.println("BAR: " + v);
-//			return v.toUpperCase();
-//		});
-//	}
-	
+
 	@Bean
-	public Supplier<Flux<Long>> produce() {
-		return () -> Flux.interval(Duration.ofSeconds(1))
+	public Supplier<Flux<String>> produce() {
+		return () -> Flux.interval(Duration.ofSeconds(1)).map(String::valueOf)
 				.doOnNext(l -> {
 					System.out.println("Producing long " + l);
 				})
