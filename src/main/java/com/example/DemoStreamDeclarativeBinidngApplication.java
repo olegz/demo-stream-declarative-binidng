@@ -29,9 +29,11 @@ public class DemoStreamDeclarativeBinidngApplication {
 	@Bean
 	public Supplier<Flux<String>> produce() {
 		return () -> Flux.interval(Duration.ofSeconds(1))
+				.onBackpressureDrop(l -> logger.warn("Dropping {} due to backpressure", l))
 				.doOnNext(l -> logger.info("Producing long {}", l))
 				.map(String::valueOf)
-				.onErrorContinue((x, y) -> logger.error("ERROR: {}", y));
+				.doOnError(e -> logger.error("Error while producing", e))
+				.retry();
 	}
 
 }
